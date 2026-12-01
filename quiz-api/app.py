@@ -118,11 +118,14 @@ def delete_question(question_id):
 	if not auth:
 		return {"message": "Unauthorized"}, 401
 
-	if not question_repository.find_by_id(question_id):
+	question = question_repository.find_by_id(question_id)
+
+	if not question:
 		return {"message": "Question not found"}, 404
 
 	try:
 		question_repository.delete(question_id)
+		question_repository.shift_positions(position=question.position, old_position=None, step=-1)
 	except:
 		return {"message": "Error deleting question"}, 500
  

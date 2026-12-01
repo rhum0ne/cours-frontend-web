@@ -37,7 +37,11 @@ class QuestionRepository:
         cur = cn.cursor()
 
         cur.execute("begin")
-
+        
+        
+        start = min(old.position, new.position)
+        end = max(old.position, new.position)
+        self.shift_positions(start, end, -1 if new.position > old.position else 1)
         # Update the question in the database
         cur.execute(
             f"UPDATE Questions SET title = ?, position = ?, text = ?, image = ? WHERE id = ?", 
@@ -90,6 +94,7 @@ class QuestionRepository:
         cur = cn.cursor()
 
         cur.execute("DELETE FROM Questions WHERE id = ?", (id,))
+        
         cn.commit()
         
     def get_all(self) -> list[Question]:
@@ -123,7 +128,9 @@ class QuestionRepository:
         
         return result[0] > 0
     
-    def shift_positions(self, position: int):
+    def shift_positions(self, position: int, old_position: int = None, step: int = 1):
+        max_pos = old_position if old_position is not None else int(1e9) #ca m'étonnerait que l'on ait autant de question un jour :)
+        
         cn = get_connection()
         cur = cn.cursor()
 
@@ -132,7 +139,8 @@ class QuestionRepository:
 
         # shift the positions of the questions with position >= given position
         cur.execute(
-            f"update Questions set position = position + 1 where position >= ?", (position,))
+            f"update Questions set position = position + ? where position >= ? and position <= ?", (step, position, max_pos)
+        )
         
         # send the request
         cur.execute("commit")
