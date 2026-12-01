@@ -1,12 +1,11 @@
 import hashlib
 
 from flask_cors import CORS
-from flask import Flask, request, make_response
+from flask import Flask, request
 import hashlib
 from jwt_utils import build_token
 from entities.question import Question
 from database import reset_database
-from Participation import Participation
 from quiz import get_quiz_size, get_scores
 
 from repositories.questionRepository import QuestionRepository
@@ -91,8 +90,17 @@ def update_question(question_id):
  
 	if not auth:
 		return {"message": "Unauthorized"}, 401
- 
-	return {"message": "Not implemented"}, 501
+
+	json = request.get_json()
+	old_question = question_repository.find_by_id(question_id)
+	new_question = Question(title=json['title'], position=json['position'], text=json['text'], image=json['image'])
+
+	for answer in json['possibleAnswers']:
+		new_question.add_answer(answer['text'], answer['isCorrect'])
+
+	question_repository.update(old_question, new_question)
+
+	return {"message": "Question updated successfully"}, 200
 
 @app.route('/questions/<int:question_id>', methods=['DELETE'])
 def delete_question(question_id):

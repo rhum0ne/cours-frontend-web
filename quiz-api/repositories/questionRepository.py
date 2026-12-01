@@ -31,7 +31,34 @@ class QuestionRepository:
         # in case of exception, rollback the transaction
         #cur.execute('rollback')
         return question
-    
+
+    def update(self, old: Question, new: Question) -> Question:
+        cn = get_connection()
+        cur = cn.cursor()
+
+        cur.execute("begin")
+
+        # Update the question in the database
+        cur.execute(
+            f"UPDATE Questions SET title = ?, position = ?, text = ?, image = ? WHERE id = ?", 
+            (new.title, new.position, new.text, new.image, old.id)
+        )
+
+        # Update the answers for the question
+        cur.execute(
+            f"DELETE FROM QuestionAnswers WHERE question = ?", (old.id,)
+        )
+
+        for answer in new.answers:
+            cur.execute(
+                f"insert into QuestionAnswers (question, text, is_correct) values (?, ?, ?)", (old.id, answer['text'], answer['isCorrect'])
+            )
+
+        # send the request
+        cur.execute("commit")
+
+        return new
+
     def find_by_id(self, id: int) -> Question:
         cn = get_connection()
         cur = cn.cursor()
