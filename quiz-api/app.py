@@ -39,21 +39,7 @@ def GetQuestion(id):
 	if not question:
 		return {"message": "Question not found"}, 404
 	
-	data = {
-		"id": question.id,
-		"title": question.title,
-		"position": question.position,
-		"text": question.text,
-		"image": question.image,
-		"possibleAnswers": []
-	}
-	for answer in question.answers:
-		data["possibleAnswers"].append({
-			"text": answer['text'],
-			"isCorrect": bool(answer['isCorrect'])
-		})
-
-	return data, 200
+	return question.json(), 200
 
 @app.route('/login', methods=['POST'])
 def Login():
@@ -76,14 +62,30 @@ def create_question():
 
 	json = request.get_json()
  
-	question = Question(title=json['title'], position=json['position'], text=json['text'], image=json['image'])
+	position=json['position']
+ 
+	question = Question(title=json['title'], text=json['text'], image=json['image'])
 	for answer in json['possibleAnswers']:
 		question.add_answer(answer['text'], answer['isCorrect']) 
+
+	if question_repository.position_exists(position):
+		question_repository.shift_positions(position)
+  
+	question.position = position
 
 	q = question_repository.save(question)
 	return {
 		"id": q.id
 		}, 200
+
+@app.route('/questions', methods=['GET'])
+def get_question_at_position():
+	position = request.args.get('position')
+	question = question_repository.find_by_position(position)
+	if not question:
+		return {"message": "Question not found"}, 404
+	
+	return question.json(), 200
 
 @app.route('/questions/<int:question_id>', methods=['PUT'])
 def update_question(question_id):
