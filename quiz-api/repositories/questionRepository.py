@@ -91,3 +91,10 @@ class QuestionRepository:
 
         cur.execute("DELETE FROM Questions")
         cn.commit()
+
+    def delete(self, id: int):
+        cn = get_connection()
+        cur = cn.cursor()
+
+        cur.execute("DELETE FROM Questions WHERE id = ?", (id,))
+        cn.commit()

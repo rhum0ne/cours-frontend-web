@@ -91,16 +91,22 @@ def update_question(question_id):
 	if not auth:
 		return {"message": "Unauthorized"}, 401
 
-	json = request.get_json()
 	old_question = question_repository.find_by_id(question_id)
+	if not old_question:
+		return {"message": "Question not found"}, 404
+
+	json = request.get_json()
 	new_question = Question(title=json['title'], position=json['position'], text=json['text'], image=json['image'])
 
 	for answer in json['possibleAnswers']:
 		new_question.add_answer(answer['text'], answer['isCorrect'])
 
-	question_repository.update(old_question, new_question)
+	try:
+		question_repository.update(old_question, new_question)
+	except:
+		return {"message": "Error updating question"}, 500
 
-	return {"message": "Question updated successfully"}, 200
+	return {"message": "Question updated successfully"}, 204
 
 @app.route('/questions/<int:question_id>', methods=['DELETE'])
 def delete_question(question_id):
@@ -108,8 +114,16 @@ def delete_question(question_id):
  
 	if not auth:
 		return {"message": "Unauthorized"}, 401
+
+	if not question_repository.find_by_id(question_id):
+		return {"message": "Question not found"}, 404
+
+	try:
+		question_repository.delete(question_id)
+	except:
+		return {"message": "Error deleting question"}, 500
  
-	return {"message": "Not implemented"}, 501
+	return {"message": "Question deleted successfully"}, 204
 
 @app.route('/questions/all', methods=['DELETE'])
 def delete_all_questions():
