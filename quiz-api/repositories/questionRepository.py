@@ -45,16 +45,9 @@ class QuestionRepository:
         if not question_row:
             return None
         
-        question = Question(title=question_row[1], position=question_row[2], text=question_row[3], image=question_row[4], id=id)
+        question = Question(title=question_row[1], text=question_row[2], position=question_row[3], image=question_row[4], id=question_row[0])
         
-        # get the answers for the question
-        cur.execute(
-            f"select * from QuestionAnswers where question = ?", (id,))
-        
-        answer_rows = cur.fetchall()
-        
-        for answer_row in answer_rows:
-            question.add_answer(answer_row[2], answer_row[3])
+        self.add_question_answers(question, cur)
         
         return question
 
@@ -78,18 +71,9 @@ class QuestionRepository:
         questions = []
         
         for question_row in question_rows:
-            question = Question(title=question_row[1], next_question_id=question_row[2], text=question_row[3], image=question_row[4], id=question_row[0])
-            
-            # get the answers for the question
-            cur.execute(
-                f"select * from QuestionAnswers where question = ?", (question.id,))
-            
-            answer_rows = cur.fetchall()
-            
-            for answer_row in answer_rows:
-                question.add_answer(answer_row[2], answer_row[3])
-            
-            questions[question.position] = question
+            question = Question(title=question_row[1], text=question_row[3], image=question_row[4], id=question_row[0])
+            self.add_question_answers(question, cur)
+            questions.append(question)
         
         return questions
         
@@ -118,3 +102,31 @@ class QuestionRepository:
         
         # send the request
         cur.execute("commit")
+        
+    def find_by_position(self, position: int) -> Question:
+        cn = get_connection()
+        cur = cn.cursor()
+
+        # get the question from db
+        cur.execute(
+            f"select * from Questions where position = ?", (position,))
+        
+        question_row = cur.fetchone()
+        
+        if not question_row:
+            return None
+        
+        question = Question(title=question_row[1], text=question_row[2], position=question_row[3], image=question_row[4], id=question_row[0])
+        self.add_question_answers(question, cur)
+        
+        return question
+    
+    def add_question_answers(self, question: Question, cur):
+        # get the answers for the question
+        cur.execute(
+            f"select * from QuestionAnswers where question = ?", (question.id,))
+        
+        answer_rows = cur.fetchall()
+        
+        for answer_row in answer_rows:
+            question.add_answer(answer_row[2], answer_row[3])
