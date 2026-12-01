@@ -5,6 +5,7 @@ from flask import Flask, request
 import hashlib
 from jwt_utils import build_token
 from entities.question import Question
+from entities.participation import Participation
 from database import reset_database
 from quiz import get_quiz_size, get_scores
 
