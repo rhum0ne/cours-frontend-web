@@ -110,9 +110,11 @@ class QuestionRepository:
         questions = []
         
         for question_row in question_rows:
-            question = Question(title=question_row[1], text=question_row[3], image=question_row[4], id=question_row[0])
+            question = Question(title=question_row[1], position=question_row[3], text=question_row[2], image=question_row[4], id=question_row[0])
             self.add_question_answers(question, cur)
             questions.append(question)
+            
+        questions.sort(key=lambda q: q.position)
         
         return questions
         

@@ -1,4 +1,7 @@
 from quiz import get_quiz_size
+from repositories.questionRepository import QuestionRepository
+
+question_repository = QuestionRepository()
 
 class Participation():
     
@@ -11,4 +14,19 @@ class Participation():
         return len(self.responses) == get_quiz_size()
     
     def calculate_score(self):
-        return 0
+        questions = question_repository.get_all()
+        
+        score = 0
+        
+        for i in range(len(self.responses)):
+            if questions[i].answers[self.responses[i]-1]['isCorrect'] == True:
+                score += 1
+        
+        return score
+    
+    def json(self):
+        return {
+            "id": self.id,
+            "playerName": self.name,
+            "score": self.calculate_score(),
+        }

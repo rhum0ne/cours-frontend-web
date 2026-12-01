@@ -174,7 +174,7 @@ def create_participation():
  
 	participation_repository.save(participation)
  
-	return {"message": "Participation created successfully"}, 201
+	return participation.json(), 200
 
 @app.route('/rebuild-db', methods=['POST'])
 def RebuildDB():
