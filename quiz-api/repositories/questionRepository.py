@@ -16,14 +16,14 @@ class QuestionRepository:
 
         # save the question to db
         insertion_result = cur.execute(
-            f"insert into Question (title, position, text, image) values (?, ?, ?, ?)", (question.title, question.position, question.text, question.image))
+            f"insert into Questions (title, position, text, image) values (?, ?, ?, ?)", (question.title, question.position, question.text, question.image))
         
         id = cur.lastrowid
         question.id = id
         
         for answer in question.answers:
             cur.execute(
-                f"insert into QuestionAnswer (question, text, is_correct) values (?, ?, ?)", (id, answer['text'], answer['isCorrect']))
+                f"insert into QuestionAnswers (question, text, is_correct) values (?, ?, ?)", (id, answer['text'], answer['isCorrect']))
 
         # send the request
         cur.execute("commit")
@@ -38,7 +38,7 @@ class QuestionRepository:
 
         # get the question from db
         cur.execute(
-            f"select * from Question where id = ?", (id,))
+            f"select * from Questions where id = ?", (id,))
         
         question_row = cur.fetchone()
         
@@ -49,7 +49,7 @@ class QuestionRepository:
         
         # get the answers for the question
         cur.execute(
-            f"select * from QuestionAnswer where question = ?", (id,))
+            f"select * from QuestionAnswers where question = ?", (id,))
         
         answer_rows = cur.fetchall()
         

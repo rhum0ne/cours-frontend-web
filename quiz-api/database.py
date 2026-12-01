@@ -11,17 +11,17 @@ def reset_database():
     cur = db_connection.cursor()
 
     # drop the tables if they exist
-    cur.execute("drop table if exists QuestionAnswer")
-    cur.execute("drop table if exists Question")
-    cur.execute("drop table if exists Participation")
+    cur.execute("drop table if exists QuestionAnswers")
+    cur.execute("drop table if exists Questions")
+    cur.execute("drop table if exists Participations")
 
     # create the tables
     cur.execute(
-        "create table Question (id integer primary key autoincrement, title text, text text, position integer, image text)")
+        "create table Questions (id integer primary key autoincrement, title text, text text, position integer, image text)")
     cur.execute(
-        "create table QuestionAnswer (id integer primary key autoincrement, question integer, text text, is_correct boolean)")
+        "create table QuestionAnswers (id integer primary key autoincrement, question integer, text text, is_correct boolean)")
     cur.execute(
-        "create table Participation (id integer primary key autoincrement, name text, score integer)"
+        "create table Participations (id integer primary key autoincrement, name text, score integer)"
     )
 
 def get_connection() -> sqlite3.Connection:

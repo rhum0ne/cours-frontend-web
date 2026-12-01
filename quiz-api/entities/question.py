@@ -1,5 +1,3 @@
-from database import get_connection
-
 class Question():
     
     def __init__(self, title: str, position: int, text: str, image: str, answers: list = None, id: int = None):

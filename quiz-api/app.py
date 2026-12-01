@@ -10,13 +10,14 @@ from Participation import Participation
 from quiz import get_quiz_size, get_scores
 
 from repositories.questionRepository import QuestionRepository
-from database import get_connection
+from repositories.participationRepository import ParticipationRepository
 
 
 app = Flask(__name__)
 CORS(app)
 
 question_repository = QuestionRepository()
+participation_repository = ParticipationRepository()
 
 password = b"_M\xcc;Z\xa7e\xd6\x1d\x83'\xde\xb8\x82\xcf\x99"
 
@@ -122,8 +123,13 @@ def delete_all_participations():
  
 	if not auth:
 		return {"message": "Unauthorized"}, 401
+
+	try:
+		participation_repository.delete_all()
+	except:
+		return {"message": "Error deleting participations"}, 500
  
-	return {"message": "Not implemented"}, 501
+	return {"message": "All participations deleted"}, 204
 
 
 @app.route('/participations', methods=['POST'])
@@ -138,7 +144,7 @@ def create_participation():
 	if not participation.is_valid():
 		return {"message": "Invalid answers size"}, 400
  
-	participation.save_to_db()
+	participation_repository.save(participation)
  
 	return {"message": "Participation created successfully"}, 201
 
