@@ -17,7 +17,7 @@ def reset_database():
 
     # create the tables
     cur.execute(
-        "create table Questions (id integer primary key autoincrement, title text, text text, position integer, image text)")
+        "create table Questions (id integer primary key autoincrement, title text, text text, position integer not null, image text)")
     cur.execute(
         "create table QuestionAnswers (id integer primary key autoincrement, question integer, text text, is_correct boolean)")
     cur.execute(

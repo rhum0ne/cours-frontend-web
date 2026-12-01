@@ -76,9 +76,16 @@ def create_question():
 
 	json = request.get_json()
  
-	question = Question(title=json['title'], position=json['position'], text=json['text'], image=json['image'])
+	position=json['position']
+ 
+	question = Question(title=json['title'], text=json['text'], image=json['image'])
 	for answer in json['possibleAnswers']:
 		question.add_answer(answer['text'], answer['isCorrect']) 
+
+	if question_repository.position_exists(position):
+		question_repository.shift_positions(position)
+  
+	question.position = position
 
 	q = question_repository.save(question)
 	return {

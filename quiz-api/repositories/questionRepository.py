@@ -45,7 +45,7 @@ class QuestionRepository:
         if not question_row:
             return None
         
-        question = Question(title=question_row[1], text=question_row[2], position=question_row[3], image=question_row[4], id=id)
+        question = Question(title=question_row[1], position=question_row[2], text=question_row[3], image=question_row[4], id=id)
         
         # get the answers for the question
         cur.execute(
@@ -64,3 +64,57 @@ class QuestionRepository:
 
         cur.execute("DELETE FROM Questions")
         cn.commit()
+        
+    def get_all(self) -> list[Question]:
+        cn = get_connection()
+        cur = cn.cursor()
+
+        # get all questions from db
+        cur.execute(
+            f"select * from Questions")
+        
+        question_rows = cur.fetchall()
+        
+        questions = []
+        
+        for question_row in question_rows:
+            question = Question(title=question_row[1], next_question_id=question_row[2], text=question_row[3], image=question_row[4], id=question_row[0])
+            
+            # get the answers for the question
+            cur.execute(
+                f"select * from QuestionAnswers where question = ?", (question.id,))
+            
+            answer_rows = cur.fetchall()
+            
+            for answer_row in answer_rows:
+                question.add_answer(answer_row[2], answer_row[3])
+            
+            questions[question.position] = question
+        
+        return questions
+        
+    def position_exists(self, position: int) -> bool:
+        cn = get_connection()
+        cur = cn.cursor()
+
+        # check if a question with the given position exists
+        cur.execute(
+            f"select count(*) from Questions where position = ?", (position,))
+        
+        result = cur.fetchone()
+        
+        return result[0] > 0
+    
+    def shift_positions(self, position: int):
+        cn = get_connection()
+        cur = cn.cursor()
+
+        # start transaction
+        cur.execute("begin")
+
+        # shift the positions of the questions with position >= given position
+        cur.execute(
+            f"update Questions set position = position + 1 where position >= ?", (position,))
+        
+        # send the request
+        cur.execute("commit")
