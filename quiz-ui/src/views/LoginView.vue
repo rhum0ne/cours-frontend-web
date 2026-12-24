@@ -24,7 +24,7 @@ async function onSubmit() {
 </script>
 
 <template>
-    <form @submit.prevent="onSubmit">
+    <form class="stack center" @submit.prevent="onSubmit">
         <h1>Connexion</h1>
         <label for="password">Mot de passe :</label>
         <input v-model="password" type="password" id="password" required />

@@ -19,17 +19,23 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div>
-    <h1>Quiz App</h1>
-    <p v-if="message">{{ message }}</p>
-    <RouterLink v-if="size > 0" to="/quiz">Démarrer le quiz</RouterLink>
+  <div class="columns">
+    <div class="stack">
+      <h1>Quiz App</h1>
+      <p v-if="message">{{ message }}</p>
+      <RouterLink v-if="size > 0" to="/quiz" class="card">
+        <h2>Démarrer le quiz →</h2>
+        <p>{{ size }} question{{ size > 1 ? 's' : '' }}</p>
+      </RouterLink>
+      <RouterLink to="/admin">Admin</RouterLink>
+    </div>
 
-    <h2>Meilleurs scores</h2>
-    <p v-if="scores.length === 0">Aucun score.</p>
-    <ol>
-      <li v-for="(s, index) in scores" :key="index">{{ s.playerName }} : {{ s.score }}</li>
-    </ol>
-
-    <RouterLink to="/admin">Admin</RouterLink>
+    <div class="card stack">
+      <h2>Podium</h2>
+      <p v-if="scores.length === 0">Aucun score.</p>
+      <p v-for="(s, index) in scores.slice(0, 3)" :key="index" class="row">
+        {{ index + 1 }}. <span>{{ s.playerName }}</span> {{ s.score }}
+      </p>
+    </div>
   </div>
 </template>

@@ -111,52 +111,46 @@ function disconnect() {
 </script>
 
 <template>
-  <div>
-    <h1>Admin</h1>
-    <button @click="disconnect">Se déconnecter</button>
+  <div class="stack">
+    <div class="row">
+      <h1>Admin</h1>
+      <button @click="disconnect">Se déconnecter</button>
+    </div>
     <p v-if="message">{{ message }}</p>
 
-    <h2>Questions</h2>
-    <p v-if="questions.length === 0">Aucune question.</p>
-    <p v-for="q in questions" :key="q.id">
-      {{ q.position }}. {{ q.title }}
-      <button @click="editQuestion(q)">Modifier</button>
-      <button @click="removeQuestion(q)">Supprimer</button>
-    </p>
+    <div class="columns">
+      <div class="card stack">
+        <h2>Questions</h2>
+        <p v-if="questions.length === 0">Aucune question.</p>
+        <p v-for="q in questions" :key="q.id" class="row">
+          <span>{{ q.position }}. {{ q.title }}</span>
+          <button @click="editQuestion(q)">Modifier</button>
+          <button @click="removeQuestion(q)">Supprimer</button>
+        </p>
+      </div>
 
-    <h2>{{ editId === null ? 'Ajouter une question' : 'Modifier la question' }}</h2>
-    <form @submit.prevent="submitForm">
-      <p><input v-model.trim="title" type="text" placeholder="Nom de la question..." required /></p>
-      <p><input v-model.trim="text" type="text" placeholder="Texte de la question..." required /></p>
-      <p>
+      <form class="stack" @submit.prevent="submitForm">
+        <h2>{{ editId === null ? 'Ajouter une question' : 'Modifier la question' }}</h2>
+        <input v-model.trim="title" type="text" placeholder="Nom de la question..." required />
+        <input v-model.trim="text" type="text" placeholder="Texte de la question..." required />
         <label>Position :
           <input v-model="position" type="number" min="1" :max="questions.length + (editId === null ? 1 : 0)" required />
         </label>
-      </p>
-      <p><label>Image : <input type="file" accept="image/*" @change="chooseImage" /></label></p>
-      <p v-if="image">
-        <img :src="image" alt="" />
-        <button type="button" @click="image = ''">Retirer l'image</button>
-      </p>
+        <label>Image : <input type="file" accept="image/*" @change="chooseImage" /></label>
+        <img v-if="image" :src="image" alt="" />
+        <button v-if="image" type="button" @click="image = ''">Retirer l'image</button>
 
-      <p>Réponses (coche la bonne) :</p>
-      <p v-for="(a, index) in answers" :key="index">
-        <input v-model="goodAnswer" type="radio" name="good" :value="index" required />
-        <input v-model.trim="answers[index]" type="text" placeholder="Réponse..." required />
-        <button v-if="answers.length > 2" type="button" @click="removeAnswer(index)">X</button>
-      </p>
-      <p><button type="button" @click="answers.push('')">Ajouter une réponse</button></p>
+        <p>Réponses (coche la bonne) :</p>
+        <p v-for="(a, index) in answers" :key="index" class="row">
+          <input v-model="goodAnswer" type="radio" name="good" :value="index" required />
+          <input v-model.trim="answers[index]" type="text" placeholder="Réponse..." required />
+          <button v-if="answers.length > 2" type="button" @click="removeAnswer(index)">X</button>
+        </p>
+        <button v-if="editId === null" type="button" @click="answers.push('')">Ajouter une réponse</button>
 
-      <button type="submit">Valider</button>
-      <button v-if="editId !== null" type="button" @click="resetForm">Annuler</button>
-    </form>
+        <button v-if="editId !== null" type="submit">Valider</button>
+        <button v-if="editId !== null" type="button" @click="resetForm">Annuler</button>
+      </form>
+    </div>
   </div>
 </template>
-
-<style scoped>
-img {
-  display: block;
-  max-width: 100%;
-  max-height: 200px;
-}
-</style>

@@ -1,0 +1,85 @@
+body {
+  background-image:
+    radial-gradient(#ffffff25 1px, transparent 2px), /* les petits points partout */
+    radial-gradient(circle at bottom, #3a4a75, #0b1020, #05060a); /* le dégradé sur le fond */
+  background-size: 25px 25px, 100% 100%;
+  background-attachment: fixed;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#app {
+  max-width: 1000px;
+  margin: 80px auto;
+}
+
+a {
+  color: white;
+}
+
+img {
+  max-width: 100%;
+  max-height: 300px;
+  margin: auto;
+}
+
+/* Cartes, boutons et champs */
+.card, button, input {
+  background: #00000032;
+  color: white;
+  border: 1px solid #505050;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.card {
+  padding: 20px;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover, a.card:hover {
+  background: #00000069;
+}
+
+h1 {
+  font-size: 40px;
+  margin: 0;
+}
+
+/* 2 colonnes */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Les uns sous les autres */
+.stack {
+  display: grid;
+  gap: 15px;
+}
+
+/* Les uns à côté des autres */
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+}
+
+.row span, .row input[type="text"] {
+  flex: 1;
+}
+
+/* Contenu centré */
+.center {
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}

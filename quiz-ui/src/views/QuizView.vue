@@ -59,14 +59,14 @@ function choose(index) {
 </script>
 
 <template>
-  <div>
-    <form v-if="step === 'name'" @submit.prevent="start">
+  <div class="stack center">
+    <form v-if="step === 'name'" class="stack" @submit.prevent="start">
       <h1>Ton nom</h1>
       <input v-model.trim="playerName" type="text" placeholder="Ton nom..." required />
       <button type="submit" :disabled="loading">Commencer</button>
     </form>
 
-    <div v-else-if="step === 'question'">
+    <div v-else-if="step === 'question'" class="stack">
       <p>Question {{ position }} / {{ size }}</p>
       <h1>{{ question.title }}</h1>
       <img v-if="question.image" :src="question.image" alt="" />
@@ -74,6 +74,7 @@ function choose(index) {
       <button
         v-for="(answer, index) in question.possibleAnswers"
         :key="index"
+        class="card"
         :disabled="loading"
         @click="choose(index)"
       >
@@ -81,21 +82,13 @@ function choose(index) {
       </button>
     </div>
 
-    <div v-else>
+    <div v-else class="stack">
       <h1>Bravo {{ playerName }} !</h1>
       <p>Ton score : {{ score }} / {{ size }}</p>
       <p v-if="rank">Ton classement : {{ rank }}</p>
-      <RouterLink to="/">Retour à l'accueil</RouterLink>
+      <RouterLink to="/" class="card">Retour à l'accueil</RouterLink>
     </div>
 
     <p v-if="error">{{ error }}</p>
   </div>
 </template>
-
-<style scoped>
-img {
-  display: block;
-  max-width: 100%;
-  max-height: 300px;
-}
-</style>
