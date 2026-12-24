@@ -2,7 +2,7 @@ body {
   background-image:
     radial-gradient(#ffffff25 1px, transparent 2px), /* les petits points partout */
     radial-gradient(circle at bottom, #3a4a75, #0b1020, #05060a); /* le dégradé sur le fond */
-  background-size: 25px 25px, 100% 100%;
+  background-size: 6px 6px, 100% 100%;
   background-attachment: fixed;
   color: white;
   font-family: Arial, sans-serif;
