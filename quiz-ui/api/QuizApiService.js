@@ -25,9 +25,17 @@ async function addQuestion(question) {
     await http.post('/questions', question);
 }
 
+async function updateQuestion(id, question) {
+    await http.put(`/questions/${id}`, question);
+}
+
+async function deleteQuestion(id) {
+    await http.delete(`/questions/${id}`);
+}
+
 async function addParticipation(playerName, answers) {
     const { data } = await http.post('/participations', { playerName, answers });
     return data;
 }
 
-export const quizService = {getQuizInfo, getQuestion, addQuestion, addParticipation}
+export const quizService = {getQuizInfo, getQuestion, addQuestion, updateQuestion, deleteQuestion, addParticipation}

@@ -29,5 +29,7 @@ onMounted(async () => {
     <ol>
       <li v-for="(s, index) in scores" :key="index">{{ s.playerName }} : {{ s.score }}</li>
     </ol>
+
+    <RouterLink to="/admin">Admin</RouterLink>
   </div>
 </template>

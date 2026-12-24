@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import App from '@/App.vue'
 import LoginView from '@/views/LoginView.vue'
 import { isAuthenticated } from '@/stores/auth'
-import HomeView from './views/HomeView.vue'
+import AdminView from './views/AdminView.vue'
 import WelcomeView from './views/WelcomeView.vue'
 import QuizView from './views/QuizView.vue'
 
@@ -12,7 +12,7 @@ const router = createRouter({
     { path: '/', name: 'welcome', component: WelcomeView },
     { path: '/quiz', name: 'quiz', component: QuizView },
     { path: '/login', name: 'login', component: LoginView },
-    { path: '/home', name: 'home', component: HomeView, meta: { requiresAuth: true } }
+    { path: '/admin', name: 'admin', component: AdminView, meta: { requiresAuth: true } }
     // {
     //   path: '/questions/new',
     //   name: 'question-create',
@@ -27,7 +27,7 @@ router.beforeEach((to) => {
     return { name: 'login' }            // redirige au lieu de continuer
   }
   if (to.name === 'login' && isAuthenticated.value) {
-    return { name: 'home' }
+    return { name: 'admin' }
   }
 })
 console.log(isAuthenticated.value);
