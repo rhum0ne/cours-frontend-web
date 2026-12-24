@@ -24,13 +24,13 @@ async function submitForm() {
     return;
   }
   const data = {
-    name: question_name.value,
+    title: question_name.value,
     text: question_text.value,
     image: "",
     position: 0,
     possibleAnswers: answers.value.map((answer, index) => ({
       text: answer,
-      isGoodAnswer: answers_bool.value[index]
+      isCorrect: answers_bool.value[index]
     }))
   }
   console.log(data);
