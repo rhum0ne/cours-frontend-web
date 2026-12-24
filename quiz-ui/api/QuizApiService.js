@@ -1,27 +1,31 @@
-import axios from 'axios';
-const api = axios.create({ baseURL: process.env.VUE_API_URL });
+import { http } from "../api/http"
 
-export default {
-    async getQuizInfo() {
-        const { data } = await api.get('/quiz-info');
-        return data;
-    },
-    async getQuestion(position) {
-        const { data } = await api.get('/questions', { params: { position } });
-        return data;
-    },
+async function getQuizInfo() {
+    const { data } = await http.get('/quiz-info');
+    return data;
+}
+async function getQuestion(position) {
+    const { data } = await http.get('/questions', { params: { position } });
+    return data;
+}
 
-    /*
-    question = {
-        name: string,
+/*
+question = {
+    name: string,
+    text: string,
+    possibleAnswers: [{
         text: string,
-        possibleAnswers: [{
-            text: string,
-            isGoodAnswer: boolean
-        }]
+        isGoodAnswer: boolean
+    }]
+}
+*/
+async function addQuestion(question) {
+    try {
+        await http.post('/questions', question);
+        console.log("Question successfuly added !");
+    } catch(e) {
+        console.log("Error when adding a question : ", e);
     }
-    */
-    async addQuestion(question) {
-        
-    }
-};
+}
+
+export const quizService = {getQuestion, getQuestion, addQuestion}
