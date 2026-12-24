@@ -3,11 +3,14 @@ import App from '@/App.vue'
 import LoginView from '@/views/LoginView.vue'
 import { isAuthenticated } from '@/stores/auth'
 import HomeView from './views/HomeView.vue'
+import WelcomeView from './views/WelcomeView.vue'
+import QuizView from './views/QuizView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', redirect: () => (isAuthenticated.value ? {name : 'home'} : {name : 'login'}) },
+    { path: '/', name: 'welcome', component: WelcomeView },
+    { path: '/quiz', name: 'quiz', component: QuizView },
     { path: '/login', name: 'login', component: LoginView },
     { path: '/home', name: 'home', component: HomeView, meta: { requiresAuth: true } }
     // {

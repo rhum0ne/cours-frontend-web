@@ -28,4 +28,9 @@ async function addQuestion(question) {
     }
 }
 
-export const quizService = {getQuestion, getQuestion, addQuestion}
+async function addParticipation(playerName, answers) {
+    const { data } = await http.post('/participations', { playerName, answers });
+    return data;
+}
+
+export const quizService = {getQuizInfo, getQuestion, addQuestion, addParticipation}

@@ -14,7 +14,7 @@ async function onSubmit() {
     error.value = '';
     try {
         await login(password.value);
-        router.push('/');
+        router.push('/home');
     } catch (err) {
         error.value = err.response?.status === 401 ? 'Mot de passe incorrect' : 'Erreur : API injoignable';
     } finally {
