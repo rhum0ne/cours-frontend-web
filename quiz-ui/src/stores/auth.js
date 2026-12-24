@@ -11,8 +11,8 @@ export function getToken() {
 
 export async function login(password) {
   const { data } = await http.post('/login', { password })
-  token.value = data.access_token
-  localStorage.setItem('token', data.access_token)
+  token.value = data.token
+  localStorage.setItem('token', data.token)
 }
 
 export function logout() {
