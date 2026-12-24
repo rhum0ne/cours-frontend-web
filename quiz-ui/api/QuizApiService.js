@@ -11,21 +11,18 @@ async function getQuestion(position) {
 
 /*
 question = {
-    name: string,
+    title: string,
     text: string,
+    image: string,
+    position: number,
     possibleAnswers: [{
         text: string,
-        isGoodAnswer: boolean
+        isCorrect: boolean
     }]
 }
 */
 async function addQuestion(question) {
-    try {
-        await http.post('/questions', question);
-        console.log("Question successfuly added !");
-    } catch(e) {
-        console.log("Error when adding a question : ", e);
-    }
+    await http.post('/questions', question);
 }
 
 async function addParticipation(playerName, answers) {

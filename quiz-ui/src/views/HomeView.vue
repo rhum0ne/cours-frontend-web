@@ -8,6 +8,7 @@ const question_text = ref("");
 const answer = ref('');
 const answers = ref([]);
 const answers_bool = ref([]);
+const message = ref('');
 
 function addAnswer(a) {
   if(a.trim() === "") {
@@ -23,20 +24,33 @@ async function submitForm() {
   if(!isFormValid()) {
     return;
   }
-  const data = {
-    title: question_name.value,
-    text: question_text.value,
-    image: "",
-    position: 0,
-    possibleAnswers: answers.value.map((answer, index) => ({
-      text: answer,
-      isCorrect: answers_bool.value[index]
-    }))
+  message.value = '';
+  try {
+    // La nouvelle question est ajoutée à la fin du quiz
+    const { size } = await quizService.getQuizInfo();
+    await quizService.addQuestion({
+      title: question_name.value,
+      text: question_text.value,
+      image: "",
+      position: size + 1,
+      possibleAnswers: answers.value.map((answer, index) => ({
+        text: answer,
+        isCorrect: answers_bool.value[index]
+      }))
+    });
+    resetForm();
+    message.value = 'Question ajoutée !';
+  } catch {
+    message.value = "Erreur : la question n'a pas été ajoutée.";
   }
-  console.log(data);
-  await quizService.addQuestion(data).then(() => {
-    console.log("Question added successfully");
-  });
+}
+
+function resetForm() {
+  question_name.value = '';
+  question_text.value = '';
+  answer.value = '';
+  answers.value = [];
+  answers_bool.value = [];
 }
 
 
@@ -45,13 +59,13 @@ function setGoodAnswer(index) {
     answers_bool.value[i] = false;
   }
   answers_bool.value[index] = true;
-
-  for(let i = 0; i < answers_bool.value.length; i++) {
-    console.log(answers_bool.value[i] + " : " + answers.value[i]);
-  }
 }
 
 function isFormValid() {
+  if(question_name.value.trim() === "" || question_text.value.trim() === "") {
+    alert("Veuillez remplir le nom et le texte de la question !");
+    return false;
+  }
   let isThereGoodAnswer = false;
   for(let i = 0; i < answers.value.length; i++) {
     if(answers_bool.value[i]) {
@@ -83,6 +97,7 @@ function isFormValid() {
       </div>
     </div>
     <input type="button" @click="submitForm" value="Valider" />
+    <p v-if="message">{{ message }}</p>
   </form>
 </template>
 
